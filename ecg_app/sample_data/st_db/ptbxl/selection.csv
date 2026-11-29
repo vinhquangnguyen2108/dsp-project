@@ -1,0 +1,113 @@
+ecg_id,group,territory,scp,age,sex,filename_hr,report
+1,NORM,Bình thường,NORM:100;LVOLT:0;SR:0,56.0,1,records500/00000/00001_hr,sinusrhythmus periphere niederspannung
+3,NORM,Bình thường,NORM:100;SR:0,37.0,1,records500/00000/00003_hr,sinusrhythmus normales ekg
+4,NORM,Bình thường,NORM:100;SR:0,24.0,0,records500/00000/00004_hr,sinusrhythmus normales ekg
+5,NORM,Bình thường,NORM:100;SR:0,19.0,1,records500/00000/00005_hr,sinusrhythmus normales ekg
+6,NORM,Bình thường,NORM:100;SR:0,18.0,1,records500/00000/00006_hr,sinusrhythmus normales ekg
+7,NORM,Bình thường,NORM:100;SR:0,54.0,0,records500/00000/00007_hr,"sinusrhythmus linkstyp t abnormal, wahrscheinlich    inferiorer myokardschaden qt-verlÄngerung"
+9,NORM,Bình thường,NORM:100;SR:0,55.0,0,records500/00000/00009_hr,sinusrhythmus normales ekg
+10,NORM,Bình thường,NORM:100;SR:0,22.0,1,records500/00000/00010_hr,sinusrhythmus normales ekg
+13,NORM,Bình thường,NORM:100;SR:0,58.0,1,records500/00000/00013_hr,sinusrhythmus normales ekg
+14,NORM,Bình thường,NORM:100;SR:0,19.0,1,records500/00000/00014_hr,sinusrhythmus normales ekg
+15,NORM,Bình thường,NORM:100;SARRH:0,17.0,1,records500/00000/00015_hr,sinus arrhythmie sonst normales ekg
+16,NORM,Bình thường,NORM:100;SR:0,49.0,0,records500/00000/00016_hr,sinusrhythmus normales ekg
+19,NORM,Bình thường,NORM:100;SR:0,20.0,0,records500/00000/00019_hr,sinusrhythmus p-verbreiterung
+21,NORM,Bình thường,NORM:100;SR:0,19.0,1,records500/00000/00021_hr,sinusrhythmus normales ekg
+24,NORM,Bình thường,NORM:100;SR:0,41.0,0,records500/00000/00024_hr,sinusrhythmus normales ekg
+25,NORM,Bình thường,NORM:100;SR:0,19.0,1,records500/00000/00025_hr,sinusrhythmus normales ekg
+29,NORM,Bình thường,NORM:100;SR:0,18.0,1,records500/00000/00029_hr,sinusrhythmus normales ekg
+31,NORM,Bình thường,NORM:100;SR:0,24.0,1,records500/00000/00031_hr,sinusrhythmus normales ekg
+33,NORM,Bình thường,NORM:100;SR:0,49.0,1,records500/00000/00033_hr,sinusrhythmus normales ekg
+35,NORM,Bình thường,NORM:100;SR:0,20.0,0,records500/00000/00035_hr,sinusrhythmus normales ekg
+177,ANT_MI,Thành trước -> LAD,ASMI:100;SR:0,73.0,0,records500/00000/00177_hr,"sinusrytm extrem vÄnster el-axel avvikande qrs(t) fÖrlopp    anteroseptal infarkt     mÖjligen fÄrsk t-fÖrÄndring, sÅsom"
+310,ANT_MI,Thành trước -> LAD,ASMI:100;CRBBB:100;QWAVE:0;SR:0,63.0,0,records500/00000/00310_hr,sinus rhythm. right bundle branch block. q waves in chest leads consistent with old  anterior myocardial infarction. pos
+492,ANT_MI,Thành trước -> LAD,ASMI:100;SR:0,79.0,1,records500/00000/00492_hr,sinus rhythm. borderline left axis deviation. qs complexes in v2 and tiny r waves in v3 suggesting old anteroseptal myoc
+512,ANT_MI,Thành trước -> LAD,CRBBB:100;ASMI:100,77.0,1,records500/00000/00512_hr,sinusbradykardi svÅrbestÄmmbar el-axel hÖgersidigt skÄnkelblock
+518,ANT_MI,Thành trước -> LAD,ASMI:100;SR:0,76.0,0,records500/00000/00518_hr,sinusrytm vÄnster el-axel mÅttliga amplitudkrit. fÖr vÄnster kammarkhypertrofi avvikande qrs(t) fÖrlopp    anterior infa
+526,ANT_MI,Thành trước -> LAD,ASMI:100;SR:0,69.0,0,records500/00000/00526_hr,sinusrytm misstÄnkt hypertrofi av vÄnster fÖrmak avvikande qrs(t) fÖrlopp    anteroseptal infarkt     sannolikt Äldre
+536,ANT_MI,Thành trước -> LAD,ASMI:100;LAFB:100;SR:0,68.0,0,records500/00000/00536_hr,"sinusrytm extrem vÄnster el-axel, sÅsom vid vÄnster frÄmre hemiblock liten q-vÅg i v2/v3 inger misstanke pÅ gammal anter"
+547,ANT_MI,Thành trước -> LAD,CRBBB:100;LPFB:100;ALMI:100;PVC:100;AFIB:0,80.0,1,records500/00000/00547_hr,ventrikulÄr(a) extrasystoli(er) fÖrmaksflimmer/-fladder extrem hÖger el-axel vÄnster posteriort hemiblock hÖgersidigt sk
+577,ANT_MI,Thành trước -> LAD,ASMI:100;LAFB:100;SR:0,61.0,1,records500/00000/00577_hr,"sinus rhythm. borderline left axis deviation. qs complexes in v2,3 consistent with old anteroseptal    myocardial infarc"
+581,ANT_MI,Thành trước -> LAD,ASMI:100;IVCD:100;NST_:0;AFIB:0,73.0,1,records500/00000/00581_hr,"atrial fibrillation with slow ventricular response. non-specific intraventricular block. tiny r waves in v2,3 suggesting"
+607,ANT_MI,Thành trước -> LAD,ASMI:100;LAFB:100;QWAVE:0;SR:0,75.0,1,records500/00000/00607_hr,"sinus rhythm. left axis deviation. left anterior fascicular block. q waves in v2, an old anteroseptal infarct cannot be "
+608,ANT_MI,Thành trước -> LAD,ASMI:100;NST_:100;STD_:0;AFIB:0,73.0,1,records500/00000/00608_hr,premature ventricular contraction(s). atrial fibrillation with rapid ventricular response. qs complexes in v2 and tiny r
+622,ANT_MI,Thành trước -> LAD,ISC_:100;ASMI:100;STD_:0;STACH:0,60.0,0,records500/00000/00622_hr,"sinus tachycardia. qs complexes in v2,3 consistent with old anteroseptal    myocardial infarction. st segments are depre"
+623,ANT_MI,Thành trước -> LAD,ALMI:100;ASMI:100,87.0,0,records500/00000/00623_hr,trace only requested.
+800,ANT_MI,Thành trước -> LAD,ASMI:100;ALMI:100;1AVB:100,74.0,0,records500/00000/00800_hr,"unregelmÄssiger rhythmus, keine p-welle erkannt vorhofflattern st & t abnormal, mÖglicherweise neuer    inferiorer myoka"
+914,ANT_MI,Thành trước -> LAD,ALMI:100;PVC:100;STD_:0;SR:0,68.0,0,records500/00000/00914_hr,"premature ventricular contraction(s). sinus rhythm. st segments are depressed in ii, iii, avf, v4,5,6. t waves are deepl"
+924,ANT_MI,Thành trước -> LAD,ALMI:100;ASMI:100;LAFB:100;STACH:0,88.0,1,records500/00000/00924_hr,sinus tachycardia. left axis deviation. left anterior fascicular block. non-specific intraventricular block. poor progre
+943,ANT_MI,Thành trước -> LAD,ASMI:100;LAO/LAE:100;RAO/RAE:100;STACH:0,62.0,1,records500/00000/00943_hr,sinus tachycardia. low limb lead voltage. poor progression of r waves in anterior chest leads suggesting old anterosepta
+962,ANT_MI,Thành trước -> LAD,AMI:100;NDT:100;NT_:0;QWAVE:0;SR:0,88.0,0,records500/00000/00962_hr,sinus rhythm. qs complexes in v2 and q waves in v3 suggesting old  anteroseptal infarct. non-specific t wave flattening 
+1014,ANT_MI,Thành trước -> LAD,AMI:100;1AVB:100;NT_:0;LPR:0;SR:0,78.0,0,records500/01000/01014_hr,"sinus rhythm. prolonged pr interval. non-specific t wave flattening in i, avl. there is a ""pause"" of 2 cycle lengths wit"
+269,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;CRBBB:100;PAC:0;LPR:0;QWAVE:0;SR:0,87.0,1,records500/00000/00269_hr,premature atrial contraction(s). sinus rhythm. prolonged pr interval. left axis deviation. right bundle branch block. q 
+290,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;SR:0,73.0,0,records500/00000/00290_hr,sinus rhythm. possible old inferior myocardial infarction.
+453,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;SR:0,59.0,0,records500/00000/00453_hr,sinusrytm avvikande qrs(t) fÖrlopp    inferior infarkt     Ålder ej bestÄmmbar
+477,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;CRBBB:100;LAFB:100,74.0,0,records500/00000/00477_hr,sinusbradykardi extrem vÄnster el-axel vÄnster anteriort hemiblock hÖgersidigt skÄnkelblock bifascikulÄrt block wpw synd
+496,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;NDT:100;LOWT:0;SR:0,50.0,1,records500/00000/00496_hr,sinus rhythm. t waves are low or flat throughout. myocardial ischaemia is likely. suggest exclude hypokalaemia.
+514,INF_MI,Thành dưới -> RCA (hoặc LCX),ILMI:100;SR:0,61.0,1,records500/00000/00514_hr,sinusrytm vÄnster el-axel avvikande qrs(t) fÖrlopp    anterolateral infarkt bÖr ÖvervÄgas    inferior infarkt     mÖjlig
+532,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;SR:0,73.0,1,records500/00000/00532_hr,"sinusrytm extrem vÄnster el-axel avvikande qrs(t) fÖrlopp    inferior infarkt     mÖjligen fÄrsk st sÄnkning, mÖjligen o"
+567,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;AFIB:0,77.0,1,records500/00000/00567_hr,"atrial fibrillation with rapid ventricular response. compared with tracings of 20 & 21:3:92, it remains basically simila"
+579,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;SR:0,79.0,1,records500/00000/00579_hr,"sinus rhythm. compared with tracings of 20 & 23:3:92, it is similar to the latter, but st segment depression and t wave "
+627,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;NDT:100;QWAVE:0;SR:0,69.0,0,records500/00000/00627_hr,"sinus rhythm. q waves and t wave inversion in ii, iii, avf    consistent with old inferior myocardial infarction."
+826,INF_MI,Thành dưới -> RCA (hoặc LCX),IPLMI:100;IVCD:100;CRBBB:100;LAFB:100;PAC:0;QWAVE:0;SR:0,86.0,0,records500/00000/00826_hr,premature atrial contraction(s). sinus rhythm. left anterior fascicular block. non-specific intraventricular block. q wa
+827,INF_MI,Thành dưới -> RCA (hoặc LCX),ILMI:100;QWAVE:0;INVT:0;SR:0,59.0,0,records500/00000/00827_hr,"sinus rhythm. q waves in ii, iii, avf. st segments are elevated in ii, iii, avf, v5,6. t waves are inverted in these lea"
+853,INF_MI,Thành dưới -> RCA (hoặc LCX),ILMI:100;LAFB:100;SR:0,81.0,0,records500/00000/00853_hr,sinus rhythm. left axis deviation. non-specific intraventricular block.
+947,INF_MI,Thành dưới -> RCA (hoặc LCX),ILMI:100;SR:0,71.0,1,records500/00000/00947_hr,"sinus rhythm. rightward axis. low limb lead voltage. st segments are elevated in ii, iii, avf, v4,5,6. consistent with i"
+957,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;CRBBB:100;SR:0,83.0,0,records500/00000/00957_hr,sinus rhythm. abnormal left axis deviation. left anterior fascicular block. right bundle branch block. bifascicular bloc
+1035,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;NDT:100;QWAVE:0;LOWT:0;SR:0,76.0,0,records500/01000/01035_hr,"sinus rhythm. q waves in ii, iii, avf. t waves are low or flat in v4,5,6. consistent with ischaemic heart disease with o"
+1040,INF_MI,Thành dưới -> RCA (hoặc LCX),ILMI:100;IVCD:100;PVC:100;QWAVE:0;INVT:0;SR:0,66.0,0,records500/01000/01040_hr,"premature ventricular contraction(s). sinus rhythm. non-specific intraventricular delay. q waves in ii, iii, avf. t wave"
+1081,INF_MI,Thành dưới -> RCA (hoặc LCX),IPLMI:100;LPR:0;SR:0,82.0,1,records500/01000/01081_hr,sinus rhythm prolonged pr interval left axis deviation probable infero-posterior infarct of indeterminate age.
+1157,INF_MI,Thành dưới -> RCA (hoặc LCX),CRBBB:100;LPFB:100;IMI:100;PVC:0;SR:0,81.0,0,records500/01000/01157_hr,premature ventricular contraction(s). sinus rhythm. right axis deviation. low limb lead voltage. possible left posterior
+1235,INF_MI,Thành dưới -> RCA (hoặc LCX),IMI:100;LAFB:100;LPR:0;SR:0,72.0,0,records500/01000/01235_hr,sinus rhythm. prolonged pr interval. left axis deviation. left anterior fascicular block. possible old inferior infarct.
+3407,LAT_MI,Thành bên/sau -> LCX,LMI:100;CRBBB:100;VCLVH:0;QWAVE:0;SR:0,76.0,1,records500/03000/03407_hr,"sinus rhythm. borderline left axis deviation. right bundle branch block. q waves in v2, a small old anteroseptal infarct"
+4712,LAT_MI,Thành bên/sau -> LCX,LMI:100,63.0,0,records500/04000/04712_hr,trace only requested.
+5258,LAT_MI,Thành bên/sau -> LCX,LMI:100;ABQRS:0;STACH:0,34.0,0,records500/05000/05258_hr,sinustachykardie schwierig bestimmbare qrs-achse r-s #bergang in v ableitungen nach links verschoben qrs(t) abnormal    
+5526,LAT_MI,Thành bên/sau -> LCX,LMI:100;IVCD:100;ABQRS:0;VCLVH:0;AFIB:0,58.0,0,records500/05000/05526_hr,vorhofflimmern/-flattern ueberdrehter rechtstyp periphere niederspannung unspezifische intraventrikulÄre leitungsstÖrung
+5543,LAT_MI,Thành bên/sau -> LCX,PMI:100;LMI:50;SEHYP:50;ABQRS:0;SR:0,81.0,1,records500/05000/05543_hr,"sinusrhythmus ueberdrehter linkstyp qrs(t) abnormal    lateraler infarkt     wahrscheinlich alt kammerhypertrophie rvh, "
+6606,LAT_MI,Thành bên/sau -> LCX,LMI:100;IVCD:100;ABQRS:0;SR:0,50.0,0,records500/06000/06606_hr,sinusrhythmus p-sinistrocardiale lagetyp normal unspezifische intraventrikulÄre leitungsstÖrung linkshypertrophie qrs(t)
+7244,LAT_MI,Thành bên/sau -> LCX,PMI:100;AFIB:0,72.0,0,records500/07000/07244_hr,llt tachykardes vorhofflimmern subakuter posteriorer infarkt mÖglich st-senkung desz./ muldenf. in v2-v6 neg. t-veraende
+8554,LAT_MI,Thành bên/sau -> LCX,LMI:100;NDT:100;QWAVE:0;LOWT:0;STD_:0;AFIB:0,67.0,0,records500/08000/08554_hr,atrial fibrillation. right axis deviation. r-s transition zone in v leads displaced to the left. low limb lead voltage. 
+10873,LAT_MI,Thành bên/sau -> LCX,LMI:100;SR:0,86.0,1,records500/10000/10873_hr,sinusrhythmus linkslagetyp chronisch lateraler infarkt mÖglich normales ekg
+13160,LAT_MI,Thành bên/sau -> LCX,LMI:100;LPFB:100;SR:0,72.0,1,records500/13000/13160_hr,sinusrhythmus ueberdrehter rechtstyp postant. hemiblock links ekg pathologisch
+15877,LAT_MI,Thành bên/sau -> LCX,LMI:100;INJAS:100;LVOLT:0;STD_:0;SARRH:0,77.0,0,records500/15000/15877_hr,"sinus arrhythmia. low limb lead voltage. st segments are depressed and t waves inverted in    v2,3,4. this may be due to"
+15973,LAT_MI,Thành bên/sau -> LCX,CRBBB:100;LMI:100;LPR:0;SR:0,300.0,0,records500/15000/15973_hr,sinus rhythm. prolonged pr interval. right bundle branch block. probable old lateral infarct. there is gross skeletal mu
+135,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100,67.0,1,records500/00000/00135_hr,"sinustachykardi t-fÖrÄndring, sÅsom vid    anterolateral myokardaffektion ischemifÖrÄndringar som inte fanns pÅ ekg 9102"
+164,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100,26.0,1,records500/00000/00164_hr,sinustachykardi st-t fÖrÄndring anterolateralt och inferolateralt sÅsom vid ischemi eller vÄnster kammarbelastning. Edit
+167,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;SR:0,54.0,0,records500/00000/00167_hr,"sinusrytm t-fÖrÄndring, sÅsom vid    hÖg lateral myokardaffektion"
+186,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAS:100,60.0,1,records500/00000/00186_hr,"sinusbradykardi lÅga qrs amplituder i extremitetsavledningarna t-fÖrÄndring, sÅsom vid    anterior myokardaffektion"
+541,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAS:100;ISCAL:100;SR:0,74.0,1,records500/00000/00541_hr,"sinusrytm vÄnster el-axel st-t sÄnkning, sÅsom vid    anterior ischemi eller vÄnster belastning    lateral ischemi eller"
+613,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;LOWT:0;STD_:0;SR:0,72.0,1,records500/00000/00613_hr,"sinus rhythm. st segments are depressed in i, ii, avl, v5,6. t waves are low or flat in ii, v4,5. t waves are slightly i"
+637,ISC_ANT,Thiếu máu ST-T trước/bên,LAFB:100;ISCAL:100;AFIB:0,300.0,0,records500/00000/00637_hr,atrial fibrillation. left axis deviation. non-specific intraventricular block.
+672,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;INVT:0;SR:0,76.0,0,records500/00000/00672_hr,"sinus rhythm. t waves are inverted in i, avl, v5,6. non-specific but consistent with myocardial ischaemia."
+919,ISC_ANT,Thiếu máu ST-T trước/bên,SEHYP:50;ISCAS:100;INVT:0;SR:0,59.0,0,records500/00000/00919_hr,"sinus rhythm. t waves are inverted in v2,3 and low in i, v4. myocardial ischaemia is a possible cause. prolonged qt, thi"
+941,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAS:100;ISCAL:100;INVT:0;STD_:0;SR:0,71.0,1,records500/00000/00941_hr,"sinus rhythm. st segments are depressed in i, ii, v3-6. t waves are inverted in i, avl, v3-6. non-specific but consisten"
+1150,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAS:100;ISCAL:100;LAFB:100;SR:0,53.0,0,records500/01000/01150_hr,sinus rhythm. t waves are flat or slightly inverted in limb leads and v3-6. findings are likely to be due to ischaemic h
+1384,ISC_ANT,Thiếu máu ST-T trước/bên,LAFB:100;ISCAL:100;VCLVH:0;INVT:0;STD_:0;SR:0,76.0,1,records500/01000/01384_hr,sinus rhythm. left axis deviation. left anterior fascicular block. non-specific intraventricular block. voltages are hig
+1419,ISC_ANT,Thiếu máu ST-T trước/bên,LAFB:100;ISCAL:100;DIG:50;PVC:100;STD_:0;AFIB:0,77.0,1,records500/01000/01419_hr,premature ventricular contraction(s). atrial fibrillation/flutter. left axis deviation. left anterior fascicular block. 
+1429,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;SR:0,62.0,1,records500/01000/01429_hr,"sinusrytm st-t sÄnkning, sÅsom vid    anterolateral ischemi eller vÄnster belastning    inferolateral ischemi eller vÄns"
+1520,ISC_ANT,Thiếu máu ST-T trước/bên,ISCLA:100;STD_:0;STACH:0,71.0,1,records500/01000/01520_hr,"sinus tachycardia. st segments are depressed in i, ii, iii, avf, v4,5,6. t waves are slightly inverted in ii, iii, avf, "
+1742,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;STD_:0;SBRAD:0,48.0,1,records500/01000/01742_hr,"sinusbradykardie mlt st-senkung neg. t-veraenderungen in i,avl,v4-6 pathologisches ekg"
+1817,ISC_ANT,Thiếu máu ST-T trước/bên,LAFB:100;ISCAL:100;AFIB:0,81.0,1,records500/01000/01817_hr,"normokardes bis tachykardes vorhofflimmern ueberdrehter linkstyp linksanteriorer hemiblock st-senkung Über i,avl t spitz"
+1855,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;PAC:0;SR:0,87.0,1,records500/01000/01855_hr,premature atrial contraction. sinus rhythm. nonspecific st & t abnormality especially in anterolateral leads.
+1927,ISC_ANT,Thiếu máu ST-T trước/bên,ISCLA:100;1AVB:100;LPR:0;LOWT:0;STD_:0;SR:0,300.0,1,records500/01000/01927_hr,"sinus rhythm. prolonged pr interval. st segments are depressed in ii, iii, avf, v4,5,6. t waves are low or flat in these"
+2004,ISC_ANT,Thiếu máu ST-T trước/bên,ISCAL:100;NT_:0;AFIB:0,77.0,1,records500/02000/02004_hr,atrial fibrillation. widespread st segment depression and t wave flattening or inversion. findings are likely to be due 
+171,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,62.0,0,records500/00000/00171_hr,"sinusrytm st-t sÄnkning, sÅsom vid    lateral ischemi eller vÄnster belastning Edit: ISCIL, Sokolow 2,7(ISCIL 100)"
+259,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,63.0,1,records500/00000/00259_hr,sinus rhythm. st segment depression in inferolateral leads suggests ischaemia or left ventricular strain.
+416,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100,35.0,0,records500/00000/00416_hr,trace only requested.
+519,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;LAFB:100;SR:0,59.0,0,records500/00000/00519_hr,"sinusrytm extrem vÄnster el-axel vÄnster anteriort hemiblock st-t sÄnkning, sÅsom vid    inferolateral ischemi eller vÄn"
+557,ISC_INF,Thiếu máu ST-T dưới,ISCIN:100;AFIB:0,60.0,0,records500/00000/00557_hr,"fÖrmaksflimmer/-fladder t-fÖrÄndring, sÅsom vid    inferior myokardaffektion"
+626,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;IRBBB:100;RAO/RAE:100;NST_:0;STACH:0,64.0,1,records500/00000/00626_hr,sinus tachycardia. right atrial enlargement. incomplete right bundle branch block. non-specific st-t wave changes in inf
+688,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;IVCD:100;1AVB:100;LPR:0;SR:0,85.0,0,records500/00000/00688_hr,"sinus rhythm. prolonged pr interval. compared with tracing of 26:4:92, ventricular complexes are slightly narrower but o"
+864,ISC_INF,Thiếu máu ST-T dưới,ISCIN:100;1AVB:100;PVC:100;LPR:0;SR:0,73.0,0,records500/00000/00864_hr,"premature ventricular contraction(s). sinus rhythm. prolonged pr interval. t waves are flat in ii and inverted in iii, a"
+1175,ISC_INF,Thiếu máu ST-T dưới,ISCIN:100;LOWT:0;STD_:0;SR:0,63.0,0,records500/01000/01175_hr,"sinus rhythm. st segments are depressed in ii, iii, avf, v6. t waves are low in ii, v6 and inverted in iii, avf. appeara"
+1216,ISC_INF,Thiếu máu ST-T dưới,INJAS:100;ISCIL:100;SBRAD:0,78.0,1,records500/01000/01216_hr,"sinus bradycardia. compared with tracing of 28:9:92, t waves are now  inverted in ii, iii, avf and inversion is more mar"
+1394,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,65.0,1,records500/01000/01394_hr,sinusrytm misstÄnkt hypertrofi av vÄnster fÖrmak t-fÖrÄndring antero/infero lateralt sÅsom vid subendokardiell myokardaf
+1424,ISC_INF,Thiếu máu ST-T dưới,CRBBB:100;ISCIN:100;SR:0,78.0,1,records500/01000/01424_hr,sinusrytm misstÄnkt hypertrofi av vÄnster fÖrmak ospecifikt skÄnkelblock
+1432,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,75.0,0,records500/01000/01432_hr,sinusrytm brÖstavledningarnas r-s transition fÖrskjuten    Åt hÖger avvikande qrs(t) fÖrlopp    inferior infarkt     Åld
+1445,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,62.0,1,records500/01000/01445_hr,"sinusrytm avvikande qrs(t) fÖrlopp    anterolateral myokardskada bÖr ÖvervÄgas st-t sÄnkning, sÅsom vid    inferolateral"
+1449,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,62.0,0,records500/01000/01449_hr,"sinusrytm misstÄnkt hypertrofi av vÄnster fÖrmak t-fÖrÄndring, sÅsom vid    anterolateral myokardaffektion    inferolate"
+1729,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;ABQRS:0;SR:0,54.0,0,records500/01000/01729_hr,"sinusrhythmus lagetyp normal qrs(t) abnormal vorhof es st & t abnormal, wahrscheinlich    anterolaterale ischÄmie oder l"
+1842,ISC_INF,Thiếu máu ST-T dưới,ISCIN:100,87.0,1,records500/01000/01842_hr,trace only requested.
+1940,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;LAFB:100;SR:0,76.0,1,records500/01000/01940_hr,sinus rhythm. left anterior fascicular block. t abnormality in inferior and anterolateral leads consistent with left ven
+2549,ISC_INF,Thiếu máu ST-T dưới,INJAS:100;ISCIL:100;AFIB:0,77.0,0,records500/02000/02549_hr,"fÖrmaksflimmer/-fladder vÄnster el-axel st-t sÄnkning, sÅsom vid    hÖg lateral ischemi eller vÄnster belastning t-fÖrÄn"
+2808,ISC_INF,Thiếu máu ST-T dưới,ISCIL:100;SR:0,70.0,1,records500/02000/02808_hr,"sinus rhythm. t waves are flat in ii and inverted in iii, avf, v5,6. non-specific but consistent with myocardial ischaem"
