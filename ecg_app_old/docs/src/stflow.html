@@ -1,0 +1,65 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+</style></head><body>
+<svg width="1340" height="740" viewBox="0 0 1340 740" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#868e96"/></marker></defs>
+  <text x="40" y="48" font-size="26" font-weight="600" fill="#212529">Luồng xử lý phần ST &amp; động mạch vành</text>
+  <text x="40" y="80" font-size="18" fill="#6c757d">Mọi chuyển đạo dùng chung một mốc đỉnh R; ST đo trên kênh DWT giữ nguyên dải thấp. Màu đỏ = bước mới thêm.</text>
+
+  <g font-size="16" text-anchor="middle" fill="#343a40">
+    <!-- row 1 -->
+    <rect x="40" y="110" width="230" height="130" rx="12" fill="#f8f9fa" stroke="#ced4c8" stroke-width="2"/>
+    <text x="155" y="148" font-size="19" font-weight="600" fill="#212529">1. ECG nhiều kênh</text>
+    <text x="155" y="176">PTB-XL: 12 chuyển đạo, 500 Hz</text><text x="155" y="200">EDB: 2 kênh, 250 Hz, 2 giờ</text><text x="155" y="224">wfdb_io.read_record</text>
+
+    <rect x="310" y="110" width="230" height="130" rx="12" fill="#fff" stroke="#1c7ed6" stroke-width="2"/>
+    <text x="425" y="148" font-size="19" font-weight="600" fill="#212529">2. DWT từng kênh</text>
+    <text x="425" y="176">filtered (bài báo)</text><text x="425" y="200" fill="#c92a2a" font-weight="600">filtered_st: garrote ≥ 15 Hz</text><text x="425" y="224">qrs_band 5–40 Hz</text>
+
+    <rect x="580" y="110" width="230" height="130" rx="12" fill="#fff" stroke="#1c7ed6" stroke-width="2"/>
+    <text x="695" y="148" font-size="19" font-weight="600" fill="#212529">3. Đường bao Hilbert</text>
+    <text x="695" y="176">của đạo hàm qrs_band</text><text x="695" y="200" fill="#c92a2a" font-weight="600">chuẩn hoá P99 rồi cộng</text><text x="695" y="224" fill="#c92a2a" font-weight="600">mọi kênh</text>
+
+    <rect x="850" y="110" width="230" height="130" rx="12" fill="#fff" stroke="#1c7ed6" stroke-width="2"/>
+    <text x="965" y="148" font-size="19" font-weight="600" fill="#212529">4. Đỉnh R chung</text>
+    <text x="965" y="176">ngưỡng thích nghi</text><text x="965" y="200" fill="#c92a2a" font-weight="600">tinh chỉnh 2 bước</text><text x="965" y="224" fill="#c92a2a" font-weight="600">loại sóng T</text>
+
+    <rect x="1120" y="110" width="190" height="130" rx="12" fill="#fff5f5" stroke="#e03131" stroke-width="2"/>
+    <text x="1215" y="148" font-size="19" font-weight="600" fill="#212529">5. Mốc từng nhịp</text>
+    <text x="1215" y="176">J = cuối QRS</text><text x="1215" y="200">(bao &lt; 25 % đỉnh)</text><text x="1215" y="224">đẳng điện = PR phẳng</text>
+
+    <!-- row 2 -->
+    <rect x="850" y="300" width="460" height="140" rx="12" fill="#fff5f5" stroke="#e03131" stroke-width="2"/>
+    <text x="1080" y="338" font-size="19" font-weight="600" fill="#212529">6. Đo trên filtered_st (processing.st_measure)</text>
+    <text x="1080" y="366">ST tại J (xét chênh lên) · ST tại J+60 (J+40 khi HR &gt; 100)</text>
+    <text x="1080" y="390">độ dốc ST = (ST J+80 − ST J) / 80 ms · sóng T</text>
+    <text x="1080" y="414">trung vị theo nhịp; Q/R/S trên nhịp trung vị</text>
+
+    <rect x="40" y="300" width="560" height="140" rx="12" fill="#fff5f5" stroke="#e03131" stroke-width="2"/>
+    <text x="320" y="338" font-size="19" font-weight="600" fill="#212529">7a. 12 chuyển đạo → vùng → động mạch (coronary)</text>
+    <text x="320" y="366">ST↑ tại J ≥ 0.1 mV (V2–V3 theo giới, tuổi) · ST↓ ≥ 0.05 mV</text>
+    <text x="320" y="390">T âm &gt; 0.1 mV · sóng Q bệnh lý · ≥ 2 chuyển đạo liền kề</text>
+    <text x="320" y="414">V1–V4 → LAD · II/III/aVF → RCA/LCX · I/aVL/V5–V6 → LCX</text>
+
+    <rect x="40" y="480" width="560" height="120" rx="12" fill="#fff5f5" stroke="#e03131" stroke-width="2"/>
+    <text x="320" y="518" font-size="19" font-weight="600" fill="#212529">7b. Holter → xu hướng ΔST (st_data)</text>
+    <text x="320" y="546">ΔST = ST nhịp − trung vị 30 s đầu, làm trơn 30 s</text>
+    <text x="320" y="570">đoạn ST: |ΔST| ≥ 0.1 mV kéo dài ≥ 30 s → so với chuyên gia</text>
+
+    <rect x="40" y="635" width="1270" height="80" rx="12" fill="#f8f9fa" stroke="#ced4c8" stroke-width="2"/>
+    <text x="675" y="668" font-size="19" font-weight="600" fill="#212529">8. Hiển thị trong app (phần "ST &amp; động mạch vành")</text>
+    <text x="675" y="696">cảnh báo theo vùng · nhịp trung vị 12 chuyển đạo · cột ST so với ngưỡng · xu hướng ΔST so với chuyên gia · bảng số đo</text>
+  </g>
+  <g stroke="#868e96" stroke-width="2" marker-end="url(#a)" fill="none">
+    <line x1="270" y1="175" x2="308" y2="175"/><line x1="540" y1="175" x2="578" y2="175"/>
+    <line x1="810" y1="175" x2="848" y2="175"/><line x1="1080" y1="175" x2="1118" y2="175"/>
+    <path d="M 1215 240 L 1215 298"/>
+    <path d="M 850 370 L 602 370"/>
+    <path d="M 720 370 L 720 540 L 602 540"/>
+    <path d="M 40 370 L 22 370 L 22 675 L 38 675"/>
+    <path d="M 320 600 L 320 633"/>
+  </g>
+  <circle cx="720" cy="370" r="4" fill="#868e96"/>
+</svg></body></html>

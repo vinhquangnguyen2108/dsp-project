@@ -1,6 +1,8 @@
-streamlit>=1.57
+streamlit>=1.50
 numpy
 scipy
 pandas
+pyarrow
 altair
 PyWavelets
+scikit-learn

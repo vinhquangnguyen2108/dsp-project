@@ -114,32 +114,3 @@ def read_annotations(path: str | Path) -> list[dict]:
         t += val
         out.append({"sample": t, "code": code, "sym": BEAT_CODES.get(code, str(code)), "chan": chan, "aux": ""})
     return out
-
-
-def st_episodes(ann: list[dict], n_samples: int) -> list[dict]:
-    """Ghép các chú thích "(ST<ch><+/->" ... "ST<ch><+/->)" của European ST-T thành đoạn."""
-    open_ep, eps = {}, []
-    for a in ann:
-        x = a["aux"]
-        if not x or "ST" not in x:
-            continue
-        if x.startswith("(ST"):
-            key = x[3:5]  # vd "0+" hoặc "1-"
-            open_ep[key] = a["sample"]
-        elif x.startswith("ST") and x.endswith(")"):
-            key = x[2:4]
-            if key in open_ep:
-                eps.append({"chan": int(key[0]), "dir": key[1], "start": open_ep.pop(key), "end": a["sample"]})
-    for key, s in open_ep.items():
-        eps.append({"chan": int(key[0]), "dir": key[1], "start": s, "end": n_samples})
-    # Cực đại đoạn: "AST1+200" = kênh 1, nâng, lệch cực đại 200 µV
-    peaks = [a for a in ann if a["aux"].startswith("AST") and len(a["aux"]) > 5]
-    for e in eps:
-        pk = [p for p in peaks if e["start"] <= p["sample"] <= e["end"] and p["aux"][3:5] == f"{e['chan']}{e['dir']}"]
-        if pk:
-            e["peak_sample"] = pk[0]["sample"]
-            try:
-                e["peak_uv"] = int(pk[0]["aux"][4:])
-            except ValueError:
-                e["peak_uv"] = None
-    return sorted(eps, key=lambda e: (e["start"], e["chan"]))
