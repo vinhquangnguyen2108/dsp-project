@@ -258,3 +258,143 @@ def rpeak_bar(df: pd.DataFrame, height=300):
         color=alt.Color("Loại:N", scale=alt.Scale(domain=["FN", "FP"], range=["#2a78d6", "#eb6834"]),
                         legend=alt.Legend(orient="top", title=None)),
         tooltip=["record", "Loại", "Số đỉnh"]).properties(height=height)
+
+# ----------------------------------------------------------------------------- ST & động mạch vành (trang 7)
+ST_UP, ST_DOWN, ST_Q, ST_NONE = "#e34948", "#2a78d6", "#eda100", "#52514e"
+C_R, C_V, C_STD, C_CLEAN = ST_UP, ST_Q, ST_DOWN, "#1baf7a"
+STATUS_SCALE = alt.Scale(domain=["ST chênh lên", "ST chênh xuống / T âm", "Sóng Q bệnh lý", "Không đạt ngưỡng"],
+                         range=[ST_UP, ST_DOWN, ST_Q, ST_NONE])
+
+
+def _st_rules(rules):
+    """Các đường ngưỡng của luật, chú thích bằng legend (không đè lên điểm dữ liệu)."""
+    d = pd.DataFrame([{"y": y, "Ngưỡng của luật": lab} for y, lab, _ in rules])
+    return alt.Chart(d).mark_rule(strokeDash=[5, 4], strokeWidth=1.5).encode(
+        y="y:Q", color=alt.Color("Ngưỡng của luật:N", legend=alt.Legend(orient="bottom", direction="horizontal", title=None),
+                                 scale=alt.Scale(domain=[r[1] for r in rules], range=[r[2] for r in rules])))
+
+
+def lead_status(row) -> str:
+    if row["STE"]:
+        return "ST chênh lên"
+    if row["STD"] or row["TWI"]:
+        return "ST chênh xuống / T âm"
+    if row["Q"]:
+        return "Sóng Q bệnh lý"
+    return "Không đạt ngưỡng"
+
+
+def twelve_lead_chart(ml, tab, columns=4, cell_w=170, cell_h=120):
+    """Nhịp trung vị từng chuyển đạo (đã trừ đẳng điện), vạch J và điểm đo ST; màu theo kết luận chuyển đạo."""
+    from .coronary import norm_lead
+    fs, pre = ml["fs"], ml["median_pre_s"]
+    status = {r["lead"]: lead_status(r) for _, r in tab.iterrows()}
+    rows = []
+    for raw in ml["leads"]:
+        L = norm_lead(raw)
+        d = ml["per_lead"][raw]
+        mb = d["median_beat"]
+        if not np.all(np.isfinite(mb)):
+            continue
+        f = d["features"]
+        med = lambda c, dflt: float(np.nanmedian(f[c])) if f[c].notna().any() else dflt  # noqa: E731
+        iso = med("iso_mv", 0.0)
+        t = np.arange(len(mb)) / fs - pre
+        keep = (t >= -0.25) & (t <= 0.5)
+        step = max(1, int(fs // 250))
+        rows.append(pd.DataFrame({"lead": L, "t": t[keep][::step], "y": (mb - iso)[keep][::step], "kind": "beat",
+                                  "Kết luận": status.get(L, "Không đạt ngưỡng")}))
+        rows.append(pd.DataFrame({"lead": L, "t": [med("j_offset_s", 0.04), med("st_point_s", 0.10)], "y": 0.0,
+                                  "kind": ["Điểm J", "Điểm đo ST"], "Kết luận": status.get(L, "")}))
+    df = pd.concat(rows, ignore_index=True)
+    order = [x for x in tab["lead"]]
+    base = alt.Chart(df)
+    line = base.transform_filter("datum.kind == 'beat'").mark_line(strokeWidth=1.6).encode(
+        x=alt.X("t:Q", title="s so với R", scale=alt.Scale(domain=[-0.25, 0.5])),
+        y=alt.Y("y:Q", title="mV"),
+        color=alt.Color("Kết luận:N", scale=STATUS_SCALE, legend=alt.Legend(orient="top", title=None)),
+        tooltip=["lead", alt.Tooltip("t:Q", format=".3f"), alt.Tooltip("y:Q", format="+.2f")])
+    zero = base.transform_filter("datum.kind == 'beat'").mark_rule(color="#adb5bd", strokeDash=[2, 2]).encode(
+        y=alt.datum(0))
+    marks = base.transform_filter("datum.kind != 'beat'").mark_rule(strokeWidth=1).encode(
+        x="t:Q", strokeDash=alt.StrokeDash("kind:N", legend=alt.Legend(orient="top", title=None),
+                                            scale=alt.Scale(domain=["Điểm J", "Điểm đo ST"], range=[[1, 0], [4, 3]])),
+        tooltip=["kind", alt.Tooltip("t:Q", format=".3f")])
+    return alt.layer(zero, line, marks).properties(width=cell_w, height=cell_h).facet(
+        facet=alt.Facet("lead:N", sort=order, title=None, header=alt.Header(labelFontWeight="bold", labelFontSize=13)),
+        columns=columns).resolve_scale(y="shared")
+
+
+def st_lead_bar_chart(tab, height=300):
+    """ST tại J (để xét chênh lên) và tại J+60 (để xét chênh xuống) từng chuyển đạo với ngưỡng."""
+    df = tab.copy()
+    df["Kết luận"] = df.apply(lead_status, axis=1)
+    order = df["lead"].tolist()
+    long = pd.concat([
+        df.assign(**{"Phép đo": "ST tại J", "v": df["st_j_mv"]}),
+        df.assign(**{"Phép đo": "ST tại J+60", "v": df["st60_mv"]}),
+    ])
+    bars = alt.Chart(long).mark_bar().encode(
+        x=alt.X("lead:N", sort=order, title=None, axis=alt.Axis(labelAngle=0)),
+        xOffset=alt.XOffset("Phép đo:N", sort=["ST tại J", "ST tại J+60"]),
+        y=alt.Y("v:Q", title="Lệch ST (mV)"),
+        color=alt.Color("Kết luận:N", scale=STATUS_SCALE,
+                        legend=alt.Legend(orient="top", title=None, columns=2, labelLimit=220)),
+        opacity=alt.Opacity("Phép đo:N", scale=alt.Scale(domain=["ST tại J", "ST tại J+60"], range=[1.0, 0.45]),
+                            legend=None),
+        tooltip=["lead", "Phép đo", alt.Tooltip("v:Q", format="+.3f", title="mV"), "Kết luận"])
+    thr = alt.Chart(df).mark_tick(color=C_R, thickness=2, size=22).encode(
+        x=alt.X("lead:N", sort=order), y="ste_thr_mv:Q",
+        tooltip=["lead", alt.Tooltip("ste_thr_mv:Q", title="Ngưỡng ST chênh lên (mV)", format=".2f")])
+    rules = _st_rules([(0.0, "Đẳng điện", "#868e96"), (-0.05, "Ngưỡng ST chênh xuống −0.05 mV", C_STD)])
+    return alt.layer(bars, thr, rules).resolve_scale(color="independent").properties(height=height)
+
+
+def st_trend_chart(trend, expert, detected, height=170, width=820):
+    """ΔST (làm trơn 30 s) theo thời gian cho từng chuyển đạo, kèm đoạn ST của chuyên gia và của app."""
+    tr = trend.dropna(subset=["d_st_smooth"]).copy()
+    tr = tr.iloc[:: max(1, len(tr) // 6000)]
+    tr["phút"] = tr["time_s"] / 60
+    ep = pd.concat([expert.assign(nguồn="Chuyên gia (EDB)", y0=0.55, y1=0.75),
+                    detected.assign(nguồn="App tự phát hiện", y0=-0.75, y1=-0.55)], ignore_index=True)
+    ep["a"], ep["b"] = ep["start_s"] / 60, ep["end_s"] / 60
+    ep["mô tả"] = ep["dir"].map({"+": "chênh lên", "-": "chênh xuống"})
+    charts = []
+    for lead in trend["lead"].unique():
+        t = tr[tr["lead"] == lead]
+        e = ep[ep["lead"] == lead]
+        band = alt.Chart(pd.DataFrame({"y0": [-0.1], "y1": [0.1]})).mark_rect(color=C_CLEAN, opacity=0.08).encode(
+            y="y0:Q", y2="y1:Q")
+        line = alt.Chart(t).mark_line(color="#343a40", strokeWidth=1).encode(
+            x=alt.X("phút:Q", title="Thời gian (phút)"),
+            y=alt.Y("d_st_smooth:Q", title=f"ΔST {lead} (mV)", scale=alt.Scale(domain=[-0.8, 0.8], clamp=True)),
+            tooltip=[alt.Tooltip("phút:Q", format=".1f"), alt.Tooltip("d_st_smooth:Q", format="+.2f", title="ΔST")])
+        rect = alt.Chart(e).mark_rect(opacity=0.85).encode(
+            x="a:Q", x2="b:Q", y="y0:Q", y2="y1:Q",
+            color=alt.Color("nguồn:N", title=None, scale=alt.Scale(domain=["Chuyên gia (EDB)", "App tự phát hiện"],
+                                                                   range=[C_V, C_STD]),
+                            legend=alt.Legend(orient="top")),
+            tooltip=["nguồn", "mô tả", alt.Tooltip("a:Q", format=".1f", title="từ phút"),
+                     alt.Tooltip("b:Q", format=".1f", title="đến phút"), alt.Tooltip("peak_mv:Q", format="+.2f", title="cực đại (mV)")])
+        charts.append(alt.layer(band, line, rect).properties(height=height, width=width))
+    return alt.vconcat(*charts).resolve_scale(color="shared")
+
+
+def beat_compare_chart(beats: dict, fs, pre, height=260):
+    """So sánh nhịp trung vị giữa các thời điểm (vd. tham chiếu vs cực đại đoạn ST)."""
+    rows = []
+    for name, mb in beats.items():
+        if mb is None or not np.all(np.isfinite(mb)):
+            continue
+        t = np.arange(len(mb)) / fs - pre
+        keep = (t >= -0.25) & (t <= 0.5)
+        rows.append(pd.DataFrame({"t": t[keep], "y": mb[keep], "Thời điểm": name}))
+    if not rows:
+        return None
+    df = pd.concat(rows)
+    names = list(dict.fromkeys(df["Thời điểm"]))
+    return alt.Chart(df).mark_line(strokeWidth=1.6).encode(
+        x=alt.X("t:Q", title="Thời gian so với R (s)"), y=alt.Y("y:Q", title="mV (đã trừ đẳng điện)"),
+        color=alt.Color("Thời điểm:N", title=None, legend=alt.Legend(orient="top"),
+                        scale=alt.Scale(domain=names, range=["#868e96", C_R, C_STD][:len(names)])),
+        tooltip=["Thời điểm", alt.Tooltip("t:Q", format=".3f"), alt.Tooltip("y:Q", format="+.2f")]).properties(height=height)

@@ -54,6 +54,8 @@ Bộ dò Hilbert của bài báo được đánh giá riêng ở trang *Dò đ�
 4. **So sánh đặc trưng**: kết quả các thực nghiệm (tính sẵn bằng `tools/run_all.py`).
 5. **Thử phân loại**: tự chọn nhóm đặc trưng và bộ phân loại, xem ma trận nhầm lẫn.
 6. **Dự đoán từ file**: tải một file ECG (WFDB hoặc CSV) → phân loại từng nhịp → gợi ý (chỉ mang tính tham khảo).
+7. **ST & động mạch vành**: đo đoạn ST trên Holter European ST-T và ECG 12 chuyển đạo PTB-XL → gợi ý thiếu máu
+   cơ tim và vùng động mạch vành có thể liên quan (chỉ mang tính tham khảo).
 """)
     if U.need_data():
         return

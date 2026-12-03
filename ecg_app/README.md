@@ -6,6 +6,8 @@ Detection using Hilbert Transform and Principal Component Analysis*, CIPECH-2018
 Bài báo dùng DWT → Hilbert → PCA để **dò đỉnh R**. App tái hiện quy trình đó, rồi dùng chính các kỹ thuật
 DSP này (cùng RR, hình thái, FFT) làm **6 nhóm đặc trưng**, so sánh ảnh hưởng của từng nhóm khi phân loại
 nhịp tim N / S / V / F trên MIT-BIH thật, và cho phép **tải file ECG lên để nhận dự đoán, gợi ý**.
+Trang 7 đo **đoạn ST** trên ECG thật (Holter European ST-T, ECG 12 chuyển đạo PTB-XL) để gợi ý thiếu máu
+cơ tim và **vùng động mạch vành** có thể liên quan.
 
 > **Mọi kết quả chỉ là dự đoán và gợi ý phục vụ học tập, không phải chẩn đoán y khoa.**
 
@@ -96,6 +98,13 @@ Nguồn CSV khác có thể thử:
 - Dài ≥ 10 giây; nên ≥ 1 phút để luật nhịp điệu (rung nhĩ) có đủ cửa sổ 32 nhịp. Mỗi lần phân tích tối đa 30 phút.
 - Đơn vị đúng (mV). Biên độ QRS thường 0.5–3 mV; app cảnh báo nếu biên độ bất thường.
 
+### 2.4. Dữ liệu ST (trang 7) — đã có sẵn trong repo
+
+`sample_data/st_db/` (~83 MB, giữ nguyên định dạng WFDB gốc) gồm 12 Holter **European ST-T** (chọn theo
+động mạch hẹp một nhánh: RCA, LAD, LCX và mạch vành bình thường) và 112 ECG 12 chuyển đạo **PTB-XL**
+(bình thường, nhồi máu trước / dưới / bên-sau, thiếu máu ST-T). Danh sách, giấy phép và cách chọn: xem
+`sample_data/st_db/README.md`. Danh mục đủ 90 bản ghi EDB ở `sample_data/st_db/edb_catalog_90.csv`.
+
 ## 3. Trích đặc trưng, chạy thực nghiệm, huấn luyện mô hình
 
 ```powershell
@@ -122,6 +131,7 @@ khi bạn sửa file. Khi đó hãy tắt (Ctrl+C) rồi chạy lại.
 | 4 · So sánh đặc trưng | Kết quả 9 thực nghiệm |
 | 5 · Thử phân loại | Tự chọn nhóm đặc trưng + bộ phân loại |
 | 6 · Dự đoán từ file | Tải ECG → phân loại từng nhịp → gợi ý; so với nhãn chuyên gia nếu có |
+| 7 · ST & động mạch vành | PTB-XL: nhịp trung vị 12 chuyển đạo, ST từng chuyển đạo, gợi ý vùng → động mạch. European ST-T: xu hướng ΔST 2 giờ, đoạn ST app tìm so với bác sĩ |
 
 ## 5. Chức năng "Dự đoán từ file"
 
@@ -152,16 +162,51 @@ Luật rung nhĩ trên 48 bản ghi MIT-BIH: mọi bản ghi có rung nhĩ ≥ 3
 nào không có rung nhĩ bị gợi ý rung nhĩ (cao nhất 34%: bản ghi 200, nhịp đôi thất → mức "RR không đều từng đoạn").
 
 **Giới hạn:**
-- Chỉ 4 loại nhịp N/S/V/F. **Không** phát hiện nhồi máu cơ tim, block nhánh, phì đại, suy tim, rối loạn điện giải…
+- Chỉ 4 loại nhịp N/S/V/F. Trang này **không** xét đoạn ST (thiếu máu, nhồi máu: xem trang 7), block nhánh,
+  phì đại, suy tim, rối loạn điện giải…
 - Độ nhạy lớp S thấp (~47% trên DS2). Mô hình hay dự đoán thừa V trên bản ghi nhiễu hoặc QRS lạ
   (MIT-BIH 105, 111; INCART I03).
 - Hiệu năng giảm rõ khi đổi bộ dữ liệu. Đây chính là một kết luận của đề tài: đặc trưng hình thái phụ thuộc máy đo và bệnh nhân.
 
-## 6. Cấu trúc mã
+## 6. Chức năng "ST & động mạch vành" (trang 7)
+
+```
+ECG nhiều chuyển đạo → DWT (kênh ST: chỉ lấy ngưỡng dải ≥ 15 Hz, giữ dải thấp)
+     → đỉnh R chung trên tổng đường bao Hilbert của mọi chuyển đạo (tinh chỉnh 2 bước, loại sóng T)
+     → mỗi nhịp: đẳng điện = đoạn PR phẳng nhất, J = cuối QRS, ST tại J+60 ms (J+40 ms khi > 100 lần/phút)
+     → Holter: ΔST so với 30 s đầu, đoạn ST khi |ΔST| ≥ 0.1 mV kéo dài ≥ 30 s
+     → 12 chuyển đạo: ST chênh lên / chênh xuống / T âm / sóng Q ở ≥ 2 chuyển đạo liền kề → vùng → động mạch
+```
+
+- Ngưỡng ST chênh lên theo Định nghĩa toàn cầu lần 4 về nhồi máu cơ tim (Thygesen và cs., 2018): 0.1 mV,
+  riêng V2–V3 là 0.2 / 0.25 / 0.15 mV theo giới và tuổi.
+- Vùng → động mạch: V1–V4 → LAD; II, III, aVF → RCA hoặc LCX (ST III > ST II hoặc soi gương ở I/aVL nghiêng về
+  RCA); I, aVL, V5–V6 → LCX hoặc nhánh chéo LAD; ST chênh xuống V1–V3 đơn độc → thành sau; aVR chênh lên +
+  chênh xuống lan tỏa → thân chung / nhiều nhánh.
+
+**Kiểm chứng** (`python tools/eval_st.py`, khoảng 5 phút):
+
+| Phép thử | Kết quả |
+|---|---|
+| Dò R một chuyển đạo, 92 cửa sổ 30 s quanh cực đại các đoạn ST (EDB) | Se 99.32 %, PP 95.93 % |
+| ΔST đo được so với số µV bác sĩ ghi, 46 đoạn ST | r = 0.957, lệch TB −0.004 mV, sai số TB tuyệt đối 0.055 mV |
+| Tự tìm đoạn ST trên toàn bản ghi 2 giờ (12 Holter) | Bắt được 39/46 đoạn của bác sĩ (85 %); 64 % đoạn app báo là đúng |
+| Gợi ý vùng trên 112 ECG PTB-XL | Bình thường 100 % (không báo gì); nhồi máu dưới 65 %; thiếu máu trước-bên 65 %; nhồi máu trước 50 %; bên/sau 50 %; thiếu máu dưới 40 % |
+
+**Giới hạn:**
+- Một hoặc hai chuyển đạo (Holter, MIT-BIH) **không** định vị được động mạch; cần đủ 12 chuyển đạo.
+- Ngưỡng ST chênh lên dành cho thay đổi mới; app không có ECG cũ để so, nên tái cực sớm hoặc phì đại thất có thể
+  bị báo. Không xử lý block nhánh, máy tạo nhịp, WPW (các bản ghi PTB-XL đã loại sẵn).
+- Tham số (cửa sổ tinh chỉnh R, ngưỡng loại sóng T, cách đo Q) đã được chỉnh trên chính các bản ghi này; cần
+  kiểm tra lại trên dữ liệu độc lập (phần còn lại của PTB-XL, STAFF III, Long-Term ST Database).
+- Đoạn ST do đổi tư thế hoặc trục điện tim chưa được loại, nên một phần ba đoạn app báo trên Holter là báo thừa.
+- Luật vùng → động mạch là quy ước thống kê; giải phẫu mạch vành khác nhau giữa người. Chỉ chụp mạch mới xác định được.
+
+## 7. Cấu trúc mã
 
 | File | Vai trò |
 |------|---------|
-| `app.py` | Điều hướng 7 trang Streamlit |
+| `app.py` | Điều hướng 8 trang Streamlit |
 | `views/` | Mỗi trang một file |
 | `core/io_mitbih.py` | Đọc MIT-BIH (MLII), nhãn → lớp AAMI, chia DS1/DS2 (de Chazal 2004) |
 | `core/wfdb_io.py` | Đọc WFDB (.hea, .dat 212/16, .atr) không cần thư viện ngoài |
@@ -171,11 +216,15 @@ nào không có rung nhĩ bị gợi ý rung nhĩ (cao nhất 34%: bản ghi 200
 | `core/classify.py` | `EigenPCA` (công thức 4), pipeline sklearn, 4 bộ phân loại, thước đo AAMI, độ quan trọng hoán vị |
 | `core/experiments.py` | Bộ đặc trưng, 9 thực nghiệm, mô hình triển khai |
 | `core/predict.py` | Đọc file tải lên, chuẩn hóa, dự đoán, luật nhịp điệu, gợi ý, so với nhãn chuyên gia |
+| `core/st_processing.py` | Kênh đo ST, dò R nhiều chuyển đạo, đo J / ST / đẳng điện, nhịp trung vị |
+| `core/coronary.py` | Bảng số đo từng chuyển đạo, luật gợi ý vùng → động mạch vành |
+| `core/st_data.py` | Nạp European ST-T và PTB-XL, xu hướng ΔST, tìm đoạn ST, so với bác sĩ |
 | `core/charts.py` | Biểu đồ Altair |
 | `core/paper_data.py` | Bảng 1 và kết quả của bài báo |
 | `tools/download_physionet.py` | Tải dữ liệu PhysioNet |
 | `tools/run_all.py` | Trích đặc trưng + thực nghiệm + mô hình |
 | `tools/export_csv.py` | Xuất bản ghi WFDB ra CSV |
+| `tools/eval_st.py` | Tái lập các số kiểm chứng của trang 7 |
 
 ### Sáu nhóm đặc trưng
 
@@ -207,12 +256,16 @@ nào không có rung nhĩ bị gợi ý rung nhĩ (cao nhất 34%: bản ghi 200
 - Lớp N khi huấn luyện lấy tối đa 6000 nhịp; SVM/RF dùng trọng số lớp cân bằng, LDA dùng prior đều.
 - Lớp Q và 4 bản ghi máy tạo nhịp bị loại, theo khuyến nghị AAMI EC57.
 
-## 7. Trích dẫn dữ liệu
+## 8. Trích dẫn dữ liệu
 
 - Moody GB, Mark RG. *The impact of the MIT-BIH Arrhythmia Database*. IEEE Eng Med Biol 20(3):45-50 (2001).
 - Goldberger AL, et al. *PhysioBank, PhysioToolkit, and PhysioNet*. Circulation 101(23):e215-e220 (2000).
 - de Chazal P, O'Dwyer M, Reilly RB. *Automatic classification of heartbeats using ECG morphology and heartbeat
   interval features*. IEEE Trans Biomed Eng 51(7):1196-1206 (2004).
 - Dash S, Chon KH, Lu S, Raeder EA. *Automatic real time detection of atrial fibrillation*. Ann Biomed Eng 37(9):1701-1709 (2009).
+- Taddei A, Distante G, Emdin M, et al. *The European ST-T database*. Eur Heart J 13:1164-1172 (1992). ODC-By 1.0.
+- Wagner P, Strodthoff N, Bousseljot RD, et al. *PTB-XL, a large publicly available electrocardiography dataset*.
+  Sci Data 7:154 (2020). CC-BY 4.0.
+- Thygesen K, et al. *Fourth Universal Definition of Myocardial Infarction*. Circulation 138:e618-e651 (2018).
 
-Phiên bản cũ (luật ngưỡng, tín hiệu mô phỏng, ST & động mạch vành) được lưu ở `../ecg_app_old/`.
+Phiên bản cũ (luật ngưỡng, tín hiệu mô phỏng) nằm trong lịch sử git, commit `27dd8ab` (thư mục `ecg_app_old/`).

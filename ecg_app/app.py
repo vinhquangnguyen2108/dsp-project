@@ -5,7 +5,7 @@ Cần dữ liệu:  python tools/download_mitdb.py  rồi  python tools/run_all.
 """
 import streamlit as st
 
-from views import compare, features_page, home, playground, predict_page, rpeak_page, signal
+from views import compare, features_page, home, playground, predict_page, rpeak_page, signal, st_page
 
 st.set_page_config(page_title="Đặc trưng ECG & phân loại", page_icon=":material/cardiology:", layout="wide")
 
@@ -17,5 +17,6 @@ pages = [
     st.Page(compare.render, title="4 · So sánh đặc trưng", icon=":material/leaderboard:", url_path="compare"),
     st.Page(playground.render, title="5 · Thử phân loại", icon=":material/science:", url_path="playground"),
     st.Page(predict_page.render, title="6 · Dự đoán từ file", icon=":material/upload_file:", url_path="predict"),
+    st.Page(st_page.render, title="7 · ST & động mạch vành", icon=":material/cardiology:", url_path="st"),
 ]
 st.navigation(pages).run()
